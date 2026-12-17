@@ -1,0 +1,29 @@
+---
+import type { projects } from '../data/portfolio';
+interface Props { project: (typeof projects)[number] }
+const { project } = Astro.props;
+---
+<details class="project" id={project.id}>
+  <summary class="project-summary">
+    <div class="project-heading">
+      <span class="project-category mono">{project.category}</span>
+      <h3>{project.name}</h3>
+    </div>
+    <div class="project-overview">
+      <p>{project.description}</p>
+      <ul class="project-tools mono" aria-label="Tools used">
+        {project.tools.map((tool) => <li>{tool}</li>)}
+      </ul>
+    </div>
+    <span class="project-action">
+      <span class="when-closed">Explore project</span><span class="when-open">Close details</span>
+      <svg class="disclosure-icon" width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 6 8 11 13 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" /></svg>
+    </span>
+  </summary>
+  <div class="project-body">
+    <div class="project-detail-grid">
+      {project.details.map((detail) => <div><h4>{detail.title}</h4><p>{detail.text}</p></div>)}
+    </div>
+    {project.link && <a class="text-link project-visit" href={project.link.url} target="_blank" rel="noopener noreferrer">{project.link.label}<span class="sr-only"> (opens in a new tab)</span></a>}
+  </div>
+</details>
